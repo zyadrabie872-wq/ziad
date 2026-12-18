@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: qureo-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SIMULATION_BASE_URL
+        value: https://qureo-mock.onrender.com
+      - key: DATABASE_URL
+        value: sqlite:///./data/qureo.db
+    disk:
+      name: qureo-data
+      mountPath: /app/data
+      sizeGB: 1
+  - type: web
+    name: qureo-mock
+    runtime: docker
+    dockerfilePath: ./Dockerfile.mock
+    plan: free

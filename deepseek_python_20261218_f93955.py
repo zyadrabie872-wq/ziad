@@ -1,0 +1,1 @@
+    mode = Column(String(20), default="simulation")  # simulation | live | import
